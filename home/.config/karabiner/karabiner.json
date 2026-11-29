@@ -241,6 +241,12 @@
                         "description": "CapsLock to Cmd",
                         "manipulators": [
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [{ "product_id": 1, "vendor_id": 18504 }],
+                                        "type": "device_unless"
+                                    }
+                                ],
                                 "description": "CapsLock to left Command",
                                 "from": {
                                     "key_code": "caps_lock",
@@ -308,6 +314,12 @@
                         "description": "cmd / ctrl / alt to IME switch",
                         "manipulators": [
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [{ "product_id": 1, "vendor_id": 18504 }],
+                                        "type": "device_unless"
+                                    }
+                                ],
                                 "description": "左Commandを『Control』にし、単押しで『英数』にする",
                                 "from": {
                                     "key_code": "left_command",
@@ -318,6 +330,12 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [{ "product_id": 1, "vendor_id": 18504 }],
+                                        "type": "device_unless"
+                                    }
+                                ],
                                 "description": "右Commandを単押しで『かな』にする",
                                 "from": {
                                     "key_code": "right_command",
@@ -328,6 +346,12 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [{ "product_id": 1, "vendor_id": 18504 }],
+                                        "type": "device_unless"
+                                    }
+                                ],
                                 "description": "左Controlを単押しで『英数』にする（本来のCtrlキー用）",
                                 "from": {
                                     "key_code": "left_control",
@@ -338,6 +362,12 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [{ "product_id": 1, "vendor_id": 18504 }],
+                                        "type": "device_unless"
+                                    }
+                                ],
                                 "description": "左Optionを単押しで『英数』にする",
                                 "from": {
                                     "key_code": "left_option",
@@ -348,6 +378,12 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [{ "product_id": 1, "vendor_id": 18504 }],
+                                        "type": "device_unless"
+                                    }
+                                ],
                                 "description": "右Optionを単押しで『かな』にする",
                                 "from": {
                                     "key_code": "right_option",
