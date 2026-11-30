@@ -26,10 +26,10 @@ macOS の設定ファイルを、別の Mac と共有するためのリポジト
 別の Mac で、次の手順を実行してください。
 
 1. [Karabiner-Elements](https://karabiner-elements.pqrs.org/) を導入し、一度起動して権限を許可します。
-2. このリポジトリは非公開のため、[GitHub CLI](https://cli.github.com/) で GitHub にログインしてから取得し、`install.sh` を実行します。
+2. このリポジトリを取得して、`install.sh` を実行します。
 
    ```bash
-   gh repo clone yuusakuri/mac-config ~/work/mac-config
+   git clone https://github.com/yuusakuri/mac-config.git ~/work/mac-config
    ~/work/mac-config/install.sh
    ```
 
