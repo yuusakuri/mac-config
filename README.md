@@ -9,6 +9,10 @@ macOS の設定ファイルを、別の Mac と共有するためのリポジト
 | パス | 内容 |
 | --- | --- |
 | `home/.config/karabiner/karabiner.json` | Karabiner-Elements のキー設定 |
+| `home/Library/Application Support/Code/User/settings.json` | VS Code のユーザー設定 |
+| `home/Library/Application Support/Code/User/keybindings.json` | VS Code のキーボードショートカット |
+| `home/Library/Application Support/Code/User/snippets/` | VS Code のユーザースニペット |
+| `home/.vscode/argv.json` | VS Code の起動設定と言語設定 |
 
 ## Karabiner-Elements の設定
 
@@ -23,22 +27,32 @@ macOS の設定ファイルを、別の Mac と共有するためのリポジト
 
 ## 導入する
 
-別の Mac で、次の手順を実行してください。
+別の Mac に Karabiner-Elements と VS Code を導入してください。Karabiner-Elements は一度起動して、必要な権限を許可します。VS Code は終了してから設定を配置してください。
 
-1. [Karabiner-Elements](https://karabiner-elements.pqrs.org/) を導入し、一度起動して権限を許可します。
-2. このリポジトリを取得して、`install.sh` を実行します。
+Bash を使用する場合は、次のコマンドを実行します。
 
-   ```bash
-   git clone https://github.com/yuusakuri/mac-config.git ~/work/mac-config
-   ~/work/mac-config/install.sh
-   ```
+```bash
+mkdir -p ~/work
+git clone https://github.com/yuusakuri/mac-config.git ~/work/mac-config
+cd ~/work/mac-config
+bash ./install.sh
+```
+
+Zsh を使用する場合は、次のコマンドを実行します。
+
+```zsh
+mkdir -p ~/work
+git clone https://github.com/yuusakuri/mac-config.git ~/work/mac-config
+cd ~/work/mac-config
+zsh ./install.sh
+```
 
 `install.sh` は `~/.config/karabiner` をこのリポジトリの `home/.config/karabiner` へのシンボリックリンクにします。Karabiner-Elements は設定を保存するときに karabiner.json を置き換えるため、ファイルではなくディレクトリをリンクしています。
 
-すでに `~/.config/karabiner` がある場合は、`~/.config/karabiner.backup.<日時>` に移してからリンクします。
+VS Code の設定、ショートカット、スニペット、起動設定は、それぞれの保存先へコピーします。VS Code の作業履歴や拡張機能の保存領域には触れません。コピー先に異なる内容のファイルがある場合は、`<元の名前>.backup.<日時>` に移します。Karabiner-Elements の設定ディレクトリも、既存のものがあれば同じ方法で保存します。
 
-設定が反映されない場合は、Karabiner-Elements を再起動してください。
+設定を反映するには、Karabiner-Elements と VS Code を起動し直してください。
 
 ## 設定を変更する
 
-Karabiner-Elements の画面で設定を変えると、このリポジトリの karabiner.json が書き換わります。変更をコミットして push し、別の Mac では `git pull` で取り込んでください。
+Karabiner-Elements の画面で設定を変えると、このリポジトリの karabiner.json が書き換わります。VS Code で設定を変えた場合は、変更したファイルを `home/` の対応する場所へコピーしてください。変更をコミットして push した後、別の Mac では `git pull` と `install.sh` を再実行して取り込みます。

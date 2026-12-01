@@ -1,0 +1,426 @@
+{
+  // Place your snippets for powershell here. Each snippet is defined under a snippet name and has a prefix, body and
+  // description. The prefix is what is used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
+  // $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. Placeholders with the
+  // same ids are connected.
+  // Example:
+  // "Print to console": {
+  // 	"prefix": "log",
+  // 	"body": [
+  // 		"console.log('$1');",
+  // 		"$2"
+  // 	],
+  // 	"description": "Log output to console"
+  // }
+  "document_comment": {
+    "prefix": "doc",
+    "body": [
+      "<#",
+      "    .SYNOPSIS",
+      "    ${1:概要}",
+      "",
+      "    .DESCRIPTION",
+      "    ${2:説明}",
+      "",
+      "    .OUTPUTS",
+      "    ${4:}",
+      "",
+      "    .EXAMPLE",
+      "    ${5:}",
+      "",
+      "    .EXAMPLE",
+      "    ${6:}",
+      "",
+      "    .LINK",
+      "    ${7:関連するリンク}",
+      "#>"
+    ]
+  },
+  "file-info": {
+    "prefix": "file-info",
+    "body": "System.IO.FileSystemInfo"
+  },
+  "separator-1": {
+    "prefix": "sp",
+    "body": [
+      "<#==================================",
+      "$1",
+      "==================================#>$2"
+    ]
+  },
+  "separator-2": {
+    "prefix": "sp2",
+    "body": [
+      "<# ========== $1 ========== #>$2",
+    ]
+  },
+  "comment": {
+    "prefix": "com",
+    "body": [
+      "<# $1 #>$2"
+    ]
+  },
+  "dump": {
+    "prefix": "dump",
+    "body": "\\$${1:obj} | Format-Table | Out-String | Write-Host"
+  },
+  "debug-cmd": {
+    "prefix": "debug-cmd",
+    "body": "Write-Debug \"Command: $1\""
+  },
+  "strict": {
+    "prefix": "strict",
+    "body": "Set-StrictMode -Version 'Latest'"
+  },
+  "get-command": {
+    "prefix": "get-command",
+    "body": "Get-Command -Name '${1:Name}' -ErrorAction Stop | Out-Null"
+  },
+  "null": {
+    "prefix": "null",
+    "body": "| Out-Null"
+  },
+  "ArrayList": {
+    "prefix": "ArrayList",
+    "body": "New-Object 'Collections.ArrayList'"
+  },
+  "addrange": {
+    "prefix": "addrange",
+    "body": [
+      "[void] \\$${1:paths}.AddRange(@(",
+      "        PSWinUtil\\ConvertTo-FullPath -LiteralPath \\$aPath -Resolve",
+      "    ))"
+    ]
+  },
+  "out": {
+    "prefix": "out",
+    "body": "[System.IO.File]::${1:WriteAllLines}${2:AppendAllLines}(${3:fullpath}, [string[]]${4:content}, [System.Text.UTF8Encoding]::new(\\$${6:false}))"
+  },
+  "test-type": {
+    "prefix": "test-type",
+    "body": [
+      "if (!('$1' -as [type])) {",
+      "$2",
+      "}"
+    ]
+  },
+  "whatif-false": {
+    "prefix": "whatif-false",
+    "body": [
+      "-WhatIf:\\$false"
+    ]
+  },
+  "erroraction-stop": {
+    "prefix": "erroraction-stop",
+    "body": [
+      "-ErrorAction Stop"
+    ]
+  },
+  "if-parameter-set-name-path-literalpath": {
+    "prefix": "if-parameter-set-name-path-literalpath",
+    "body": [
+      "\\$paths = New-Object 'Collections.ArrayList'",
+      "if (\\$PSCmdlet.ParameterSetName -eq 'Path') {",
+      "    foreach (\\$aPath in \\$Path) {",
+      "        try {",
+      "            PSWinUtil\\Assert-PathProperty -Path \\$aPath -PathType 'Any' -PSProvider 'FileSystem' -ErrorAction Stop | Out-Null",
+      "        }",
+      "        catch {",
+      "            Write-Error -ErrorRecord \\$_",
+      "            Continue",
+      "        }",
+      "",
+      "        \\$paths.AddRange(@(",
+      "                PSWinUtil\\ConvertTo-FullPath -Path \\$aPath -Resolve",
+      "            ))",
+      "    }",
+      "}",
+      "else {",
+      "    foreach (\\$aPath in \\$LiteralPath) {",
+      "        try {",
+      "            PSWinUtil\\Assert-PathProperty -LiteralPath \\$aPath -PathType 'Any' -PSProvider 'FileSystem' -ErrorAction Stop | Out-Null",
+      "        }",
+      "        catch {",
+      "            Write-Error -ErrorRecord \\$_",
+      "            Continue",
+      "        }",
+      "",
+      "        \\$paths.AddRange(@(",
+      "                PSWinUtil\\ConvertTo-FullPath -LiteralPath \\$aPath -Resolve",
+      "            ))",
+      "    }",
+      "}"
+    ]
+  },
+  "if-parameter-set-name": {
+    "prefix": "if-parameter-set-name",
+    "body": [
+      "if (\\$PSCmdlet.ParameterSetName -eq '$1') {",
+      "    ",
+      "}",
+      "elseif (\\$PSCmdlet.ParameterSetName -eq '$2') {",
+      "    ",
+      "}"
+    ]
+  },
+  "if-parameter-set-name-in": {
+    "prefix": "if-parameter-set-name-in",
+    "body": [
+      "if (\\$PSCmdlet.ParameterSetName -in '$1', '$2') {",
+      "    ",
+      "}",
+      "elseif (\\$PSCmdlet.ParameterSetName -in '$3', '$4') {",
+      "    ",
+      "}"
+    ]
+  },
+  "MyParam": {
+    "prefix": "paramm",
+    "body": [
+      "[CmdletBinding(SupportsShouldProcess,",
+      "  DefaultParameterSetName = 'Path')]",
+      "param (",
+      "  # Specifies a path to one or more locations. Wildcards are permitted.",
+      "  [Parameter(Mandatory,",
+      "      Position = 0,",
+      "      ParameterSetName = 'Path',",
+      "      ValueFromPipeline,",
+      "      ValueFromPipelineByPropertyName)]",
+      "  [ValidateNotNullOrEmpty()]",
+      "  [SupportsWildcards()]",
+      "  [string[]]",
+      "  \\$Path,",
+      "",
+      "  # Specifies a path to one or more locations. Unlike the Path parameter, the value of the LiteralPath parameter is used exactly as it is typed. No characters are interpreted as wildcards. If the path includes escape characters, enclose it in single quotation marks. Single quotation marks tell Windows PowerShell not to interpret any characters as escape sequences.",
+      "  [Parameter(Mandatory,",
+      "      Position = 0,",
+      "      ParameterSetName = 'LiteralPath',",
+      "      ValueFromPipelineByPropertyName)]",
+      "  [Alias('PSPath')]",
+      "  [ValidateNotNullOrEmpty()]",
+      "  [string[]]",
+      "  \\$LiteralPath,",
+      ")",
+      "",
+    ]
+  },
+  "make_temp_dir": {
+    "prefix": "make_temp_dir",
+    "body": [
+      "\\$tempDirPath = (Carbon\\New-CTempDirectory -WhatIf:\\$false -ErrorAction Stop).FullName",
+      "try {",
+      "    $1",
+      "}",
+      "finally {",
+      "    Remove-Item -LiteralPath \\$tempDirPath -Recurse -Force -WhatIf:\\$false",
+      "}"
+    ]
+  },
+  "make_temp_file": {
+    "prefix": "make_temp_file",
+    "body": [
+      "\\$tempFilePath = New-TemporaryFile -WhatIf:\\$false -ErrorAction Stop |",
+      "Rename-Item -NewName { \\$_ -replace 'tmp\\$', 'ps1' } -PassThru -WhatIf:\\$false -ErrorAction Stop |",
+      "Select-Object -ExpandProperty FullName",
+      "try {",
+      "    $1",
+      "}",
+      "finally {",
+      "    Remove-Item -LiteralPath \\$tempFilePath -Force -WhatIf:\\$false",
+      "}"
+    ]
+  },
+  "powershell.exe": {
+    "prefix": "powershell.exe",
+    "body": "powershell.exe '-NoLogo -NoProfile -ExecutionPolicy Bypass -NoExit -File -Command \"$1\"'"
+  },
+  "select-1": {
+    "prefix": "select-1",
+    "body": "Select-Object -First 1"
+  },
+  "add-object-member": {
+    "prefix": "add-object-member",
+    "body": "\\$${1:Object} | Add-Member -MemberType NoteProperty -Name '${2:Name}' -Value \\$${2:Value}"
+  },
+  "set-env": {
+    "prefix": "set-env",
+    "body": [
+      "foreach (\\$aScope in ${1:'Machine', }${2:'User',} 'Process') {",
+      "    if ($pscmdlet.ShouldProcess(\\$3, (\"Set to the {0} environment variable for {1}.\" -f $3, $aScope))) {",
+      "        [System.Environment]::SetEnvironmentVariable(\"$3\", $4, \\$aScope)",
+      "    }",
+      "}"
+    ]
+  },
+  "mkdir": {
+    "prefix": "mkdir",
+    "body": [
+      "PSWinUtil\\New-Directory -Path \\$${1:LiteralPath} -SkipExistsPath -WhatIf:\\$false -WhatIf:\\$false -ErrorAction Stop | Out-String | Write-Verbose",
+      "PSWinUtil\\Assert-PathProperty -LiteralPath \\$${1:LiteralPath} -PSProvider 'FileSystem' -ErrorAction Stop | Out-Null"
+    ]
+  },
+  "mkdir-old": {
+    "prefix": "mkdir-old",
+    "body": [
+      "if (!(Test-Path -LiteralPath \\$${1:LiteralPath})) {",
+      "    New-Item -Path \\$${1:LiteralPath} -ItemType 'Directory' -ErrorAction Stop | Out-String | Write-Verbose",
+      "}",
+      "Assert-PathProperty -LiteralPath \\$${1:LiteralPath} -PathType 'Container' -PSProvider 'FileSystem' -ErrorAction Stop"
+    ]
+  },
+  "assert-param-path-w": {
+    "prefix": "assert-param-path-w",
+    "body": [
+      "if (\\$psCmdlet.ParameterSetName -eq 'Path') {",
+      "    foreach (\\$aPath in \\$Path) {",
+      "        if (!(PSWinUtil\\Assert-PathProperty -Path \\$aPath -PSProvider FileSystem -PathType ${1:Any})) {",
+      "            continue",
+      "        }",
+      "",
+      "        \\$provider = \\$null",
+      "        \\$paths += \\$psCmdlet.SessionState.Path.GetResolvedProviderPathFromPSPath(\\$aPath, [ref]\\$provider)",
+      "    }",
+      "}",
+      "else {",
+      "    foreach (\\$aPath in \\$LiteralPath) {",
+      "        if (!(PSWinUtil\\Assert-PathProperty -LiteralPath \\$aPath -PSProvider FileSystem -PathType ${1:Any})) {",
+      "            continue",
+      "        }",
+      "",
+      "        \\$paths += \\$psCmdlet.SessionState.Path.GetUnresolvedProviderPathFromPSPath(\\$aPath)",
+      "    }",
+      "}"
+    ]
+  },
+  "contents-string-is-empty": {
+    "prefix": "contents-string-is-empty",
+    "body": [
+      "if ([String]::IsNullOrWhiteSpace(\\$contents)) {",
+      "    $1",
+      "}"
+    ]
+  },
+  "match-extract": {
+    "prefix": "match-extract",
+    "body": [
+      "if (\\$$1 -match '(?<$2>$3)') {",
+      "    $4\\$Matches['$2']",
+      "}"
+    ]
+  },
+  "test-object-property": {
+    "prefix": "test-object-property",
+    "body": [
+      "\\$${1:Object} | Get-Member -MemberType Properties | Where-Object { \\$_.Name -eq '${2:PropertyName}' }"
+    ]
+  },
+  "select-xml-node": {
+    "prefix": "select-xml-node",
+    "body": [
+      "Select-Object -ExpandProperty ChildNodes | Where-Object { \\$_.Name -eq '$1' } ${2:|}"
+    ]
+  },
+  "test-variable": {
+    "prefix": "test-variable",
+    "body": [
+      "if (!(Test-Path 'Variable:${1:NAME}')) {",
+      "    $2",
+      "}"
+    ]
+  },
+  "endpath": {
+    "prefix": "end-path",
+    "body": [
+      "begin {",
+      "    \\$paths = @()",
+      "}",
+      "",
+      "process {",
+      "    if (\\$psCmdlet.ParameterSetName -eq 'Path') {",
+      "        foreach (\\$aPath in \\$Path) {",
+      "            \\$paths += Resolve-Path -Path \\$aPath -ErrorAction Continue | Select-Object -ExpandProperty Path",
+      "        }",
+      "    }",
+      "    elseif (\\$psCmdlet.ParameterSetName -eq 'LiteralPath') {",
+      "        foreach (\\$aPath in \\$LiteralPath) {",
+      "            \\$paths += Resolve-Path -LiteralPath \\$aPath -ErrorAction Continue | Select-Object -ExpandProperty Path",
+      "        }",
+      "    }",
+      "}",
+      "",
+      "end {",
+      "    if (!\\$paths) {",
+      "        return",
+      "    }",
+      "    foreach (\\$aPath in \\$paths) {",
+      "        if (",
+      "            (PSWinUtil\\Assert-PSProvider -LiteralPath \\$aPath -PSProvider FileSystem) -and",
+      "            (Test-Path -LiteralPath \\$aPath -PathType Leaf)",
+      "        ) {",
+      "            continue",
+      "        }",
+      "$1",
+      "    }",
+      "}"
+    ]
+  },
+  "fullpath": {
+    "prefix": "fullpath",
+    "body": [
+      "\\$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath(\"$1\")",
+    ]
+  },
+  "redirect": {
+    "prefix": "redirect",
+    "body": [
+      "2>&1 6>&1 | ForEach-Object ToString"
+    ]
+  },
+  "begin-process-end": {
+    "prefix": "end",
+    "body": [
+      "begin {",
+      "",
+      "}",
+      "",
+      "process {",
+      "",
+      "}",
+      "",
+      "end {",
+      "",
+      "}"
+    ]
+  },
+  "try-stop": {
+    "prefix": "try-stop",
+    "body": [
+      "try {",
+      "    $1 -ErrorAction Stop",
+      "}",
+      "catch {",
+      "    Write-Error -ErrorRecord \\$_",
+      "    ${2:return}",
+      "}"
+    ]
+  },
+  "escape-double-quotation": {
+    "prefix": "edq",
+    "body": [
+      "($1 | PSWinUtil\\Convert-String -Type EscapeDoubleQuotedStringOfPowerShell)$2"
+    ]
+  },
+  "download-file": {
+    "prefix": "download-file",
+    "body": [
+      "(New-Object System.Net.WebClient).DownloadFile('${1:uri}', \\$${2:path})"
+    ]
+  },
+  "anglesharp": {
+    "prefix": "anglesharp",
+    "body": [
+      "PSWinUtil\\Import-Assembly -Name 'AngleSharp'"
+      //${2:FlaUI.UIA3}${3:Microsoft.Extensions.Http}
+    ]
+  },
+}
