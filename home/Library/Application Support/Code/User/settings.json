@@ -1,0 +1,291 @@
+{
+    // ===== Terminal / Editor =====
+    "diffEditor.ignoreTrimWhitespace": true,
+    "diffEditor.renderSideBySide": false,
+    "editor.codeLens": true,
+    "editor.colorDecorators": false,
+    "editor.cursorBlinking": "solid",
+    "editor.detectIndentation": false,
+    "editor.folding": false,
+    "editor.fontFamily": "UDEV Gothic, Consolas, Noto Sans Mono CJK JP",
+    "editor.fontSize": 13,
+    "editor.formatOnPaste": false,
+    "editor.formatOnSave": false,
+    "editor.formatOnType": false,
+    "editor.minimap.showSlider": "always",
+    "editor.multiCursorModifier": "ctrlCmd",
+    "editor.renderControlCharacters": true,
+    "editor.renderLineHighlight": "all",
+    "editor.renderWhitespace": "boundary",
+    "editor.snippetSuggestions": "inline",
+    "editor.tabCompletion": "on",
+    "editor.tabSize": 4,
+    "editor.wordSeparators": "`~!@#$%^&*()=+[{]}\\|;:'\",.<>/?",
+    "editor.wordWrap": "on",
+    "editor.unusualLineTerminators": "off",
+    "explorer.confirmDelete": false,
+    "explorer.confirmDragAndDrop": false,
+    "files.associations": {
+        ".*lintrc": "json",
+        "*.conf": "NGINX",
+        "*.ps1": "powershell",
+        "*.rmd": "markdown",
+        "*.txt": "plaintext"
+    },
+    "files.autoGuessEncoding": false,
+    "files.encoding": "utf8",
+    "files.eol": "\n",
+    "files.exclude": {
+        "*.meta": true,
+        "**/*.map": true,
+        "**/node_modules": true
+    },
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "files.trimTrailingWhitespace": true,
+    "search.exclude": {
+        "**/.git": true,
+        "**/bower_components": true,
+        "**/node_modules": true,
+        "**/storage": true,
+        "**/tmp": true,
+        "package-lock.json": true
+    },
+    "security.workspace.trust.enabled": false,
+    "security.workspace.trust.untrustedFiles": "open",
+    "terminal.integrated.fontSize": 13,
+    "terminal.integrated.enableMultiLinePasteWarning": "never",
+    "terminal.integrated.fontFamily": "UDEV Gothic, Consolas, Noto Sans Mono CJK JP, monospace",
+    "terminal.integrated.fontWeightBold": "400",
+    "terminal.integrated.profiles.windows": {
+        "PowerShell": {
+            "source": "PowerShell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass"
+            ]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "update.mode": "none",
+    "update.showReleaseNotes": false,
+    "window.title": "${activeEditorMedium}${separator}${rootName}",
+    "editor.semanticHighlighting.enabled": true,
+    "workbench.editor.labelFormat": "short",
+    "workbench.editor.tabSizing": "shrink",
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.startupEditor": "none",
+    "workbench.tree.indent": 16,
+    // ===== Code Runner =====
+    "code-runner.executorMap": {
+        "javascript": "node",
+        "python": "python",
+        "ruby": "ruby",
+        "go": "go run",
+        "_html": "\"C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe\"",
+        "_java": "cd $dir && javac $fileName && java $fileNameWithoutExt",
+        "_c": "cd $dir && gcc $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt"
+    },
+    // ===== Git =====
+    "git.autofetch": true,
+    "git.replaceTagsWhenPull": true,
+    "git.confirmSync": false,
+    "git.ignoreMissingGitWarning": true,
+    "git.openRepositoryInParentFolders": "always",
+    "gitlens.codeLens.authors.enabled": false,
+    "gitlens.codeLens.recentChange.enabled": false,
+    "gitlens.currentLine.enabled": false,
+    "gitlens.advanced.messages": {
+        "suppressLineUncommittedWarning": true
+    },
+    // ===== CMake / Gradle =====
+    "cmake.configureOnOpen": false,
+    "cmake.showOptionsMovedNotification": false,
+    "gradle.autoDetect": "off",
+    // ===== Todo Highlight =====
+    "todohighlight.defaultStyle": {
+        "backgroundColor": "#bd6342",
+        "border": "none",
+        "color": "#dbdfe4",
+        "cursor": "pointer"
+    },
+    "todohighlight.keywords": [
+        {
+            "backgroundColor": "#b35250",
+            "color": "#dbdfe4",
+            "text": "TODO:"
+        },
+        {
+            "backgroundColor": "#b35250",
+            "color": "#dbdfe4",
+            "text": "todo:"
+        },
+        {
+            "backgroundColor": "#6567a5",
+            "color": "#dbdfe4",
+            "text": "FIXME:"
+        },
+        {
+            "backgroundColor": "#6567a5",
+            "color": "#dbdfe4",
+            "text": "fixme:"
+        },
+        {
+            "backgroundColor": "#008080",
+            "color": "#dbdfe4",
+            "text": "HACK:"
+        },
+        {
+            "backgroundColor": "#008080",
+            "color": "#dbdfe4",
+            "text": "hack:"
+        },
+        {
+            "backgroundColor": "#008080",
+            "color": "#dbdfe4",
+            "text": "XXX:"
+        },
+        {
+            "backgroundColor": "#008080",
+            "color": "#dbdfe4",
+            "text": "REVIEW:"
+        },
+        {
+            "backgroundColor": "#008080",
+            "color": "#dbdfe4",
+            "text": "OPTIMIZE:"
+        },
+        {
+            "backgroundColor": "#008080",
+            "color": "#dbdfe4",
+            "text": "WARNING:"
+        }
+    ],
+    // ===== その他ユーティリティ =====
+    "vscode-serial-monitor.customBaudRates": [
+        921600
+    ],
+    "vscode-serial-monitor.parity": "none",
+    "vscode-serial-monitor.stopBits": 1,
+    "vscode-serial-monitor.dataBits": 8,
+    "vscode-serial-monitor.timestampSeparator": ": ",
+    "vscode-serial-monitor.timestampFormat": "%Y-%m-%dT%H:%M:%S.%L",
+    "partialDiff.commandsOnContextMenu": {
+        "markSection1": false,
+        "markSection2AndTakeDiff": false,
+        "diffSelectionWithClipboard": false,
+        "diffVisibleEditors": false,
+        "togglePreComparisonTextNormalizationRules": false
+    },
+    "hexeditor.columnWidth": 16,
+    "hexeditor.showDecodedText": true,
+    "hexeditor.defaultEndianness": "little",
+    "hexeditor.inspectorType": "aside",
+    "formatFiles.logLevel": "error",
+    "workbench.editorLargeFileConfirmation": 100,
+    "redhat.telemetry.enabled": false,
+    // ===== PowerShell / Shell =====
+    "[shellscript]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.defaultFormatter": "mkhl.shfmt",
+    },
+    "powershell.codeFormatting.addWhitespaceAroundPipe": true,
+    "powershell.codeFormatting.alignPropertyValuePairs": true,
+    "powershell.codeFormatting.autoCorrectAliases": false,
+    "powershell.codeFormatting.ignoreOneLineBlock": false,
+    "powershell.codeFormatting.newLineAfterCloseBrace": true,
+    "powershell.codeFormatting.newLineAfterOpenBrace": false,
+    "powershell.codeFormatting.openBraceOnSameLine": true,
+    "powershell.codeFormatting.trimWhitespaceAroundPipe": true,
+    "powershell.codeFormatting.useCorrectCasing": true,
+    "powershell.codeFormatting.whitespaceAfterSeparator": true,
+    "powershell.codeFormatting.whitespaceAroundOperator": true,
+    "powershell.codeFormatting.whitespaceBeforeOpenBrace": true,
+    "powershell.codeFormatting.whitespaceBeforeOpenParen": true,
+    "powershell.integratedConsole.showOnStartup": true,
+    "powershell.powerShellDefaultVersion": "Windows PowerShell (x86)",
+    "powershell.promptToUpdatePowerShell": false,
+    // ===== [c] =====
+    "[c]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools"
+    },
+    "C_Cpp.formatting": "clangFormat",
+    "C/C++ Include Guard.Auto Include Guard Insertion For New File": false,
+    "C/C++ Include Guard.Auto Update Include Guard": false,
+    "C/C++ Include Guard.Macro Type": "Filename",
+    "C/C++ Include Guard.Suffix": "_H",
+    "C_Cpp.workspaceParsingPriority": "low",
+    "C_Cpp.configurationWarnings": "disabled",
+    "C_Cpp.clang_format_fallbackStyle": "WebKit",
+    "C_Cpp.files.exclude": {
+        "/": true,
+        "**/.vscode": true,
+        "**/.vs": true,
+        "**/.git": true
+    },
+    "C_Cpp.exclusionPolicy": "checkFilesAndFolders",
+    "c-cpp-flylint.cppcheck.extraArgs": [
+        "--suppress=missingInclude"
+    ],
+    "c-cpp-flylint.flexelint.enable": false,
+    "c-cpp-flylint.flawfinder.enable": false,
+    // ===== [dockerfile] =====
+    "[dockerfile]": {
+        "editor.defaultFormatter": "ms-azuretools.vscode-docker"
+    },
+    // ===== [html] =====
+    "[html]": {
+        "editor.defaultFormatter": "vscode.html-language-features"
+    },
+    "html.format.contentUnformatted": "pre,code,textarea",
+    "html.format.enable": true,
+    "html.format.extraLiners": "head, body, /html",
+    "html.format.indentHandlebars": false,
+    "html.format.indentInnerHtml": false,
+    "html.format.maxPreserveNewLines": null,
+    "html.format.preserveNewLines": true,
+    "html.format.unformatted": "wbr",
+    "html.format.wrapAttributes": "auto",
+    "html.format.wrapLineLength": 0,
+    // ===== [javascript][javascriptreact][typescript] =====
+    "[javascript][javascriptreact][typescript]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    },
+    // ===== [json][jsonc] =====
+    "[json][jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    // ===== [markdown] =====
+    "[markdown]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "files.trimTrailingWhitespace": false
+    },
+    "markdown-preview-enhanced.enablePreviewZenMode": false,
+    "markdown-preview-enhanced.previewTheme": "github-light.css",
+    // ===== [python] =====
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter"
+    },
+    "black-formatter.interpreter": [
+        "python"
+    ],
+    // ===== [reg] =====
+    "[reg]": {
+        "files.encoding": "utf16le",
+        "files.eol": "\r\n"
+    },
+    // ===== [xml] =====
+    "[xml]": {
+        "editor.defaultFormatter": "redhat.vscode-xml"
+    },
+    // ===== [yaml] =====
+    "[yaml]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "docker.extension.enableComposeLanguageServer": false,
+    "git.ignoreRebaseWarning": true,
+    "terminal.integrated.rightClickBehavior": "copyPaste",
+    "workbench.colorTheme": "Default Dark+",
+    "explorer.confirmPasteNative": false
+}

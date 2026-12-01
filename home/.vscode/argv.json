@@ -1,0 +1,6 @@
+// VS Code command-line options shared across Macs.
+// Restart VS Code after changing this file.
+{
+    "enable-crash-reporter": true,
+    "locale": "ja"
+}
